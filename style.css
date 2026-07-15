@@ -1,0 +1,184 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#mode-controls {
+    margin-top: 15px;
+}
+
+#toggle-quiz-btn {
+    background-color: #ff9800;
+    font-weight: bold;
+    max-width: 200px;
+}
+
+#toggle-quiz-btn:hover {
+    background-color: #e68a00;
+}
+
+#form-section {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Grid layout for default view */
+#card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* 3D Flip System */
+.flashcard-wrapper {
+    perspective: 1000px;
+    height: 180px;
+    position: relative;
+}
+
+.flashcard {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    user-select: none;
+}
+
+.flashcard.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.card-front {
+    background-color: white;
+    color: #333;
+}
+
+.card-back {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    transform: rotateY(180deg);
+}
+
+.card-face p {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin: 0;
+    text-align: center;
+}
+
+.delete-btn {
+    position: absolute !important;
+    top: 5px !important;
+    right: 10px !important;
+    background: none !important;
+    color: #ff4d4d !important;
+    border: none !important;
+    font-size: 24px !important;
+    font-weight: bold !important;
+    width: auto !important;
+    padding: 0 !important;
+    cursor: pointer !important;
+    z-index: 10 !important;
+}
+
+.delete-btn:hover {
+    color: #ff0000 !important;
+    transform: scale(1.2);
+}
+
+/* Quiz Specific Styling */
+#quiz-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#quiz-section {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+}
+
+#quiz-progress {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #666;
+}
+
+.quiz-controls {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.quiz-controls button {
+    background-color: #008CBA;
+}
+
+.quiz-controls button:hover {
+    background-color: #007B9A;
+}
+
+.hidden {
+    display: none !important;
+}
